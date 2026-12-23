@@ -526,6 +526,39 @@
   }
 
   /* ------------------------------------------------------------------------
+     Position Outlying Dot Blink Veils Over hero-africa-tech.png (object-fit: cover)
+     ------------------------------------------------------------------------ */
+  const dotVeils = Array.from(document.querySelectorAll('.hero-dot-veil'));
+  const heroMedia = document.querySelector('.hero-media');
+
+  const positionDotVeils = () => {
+    if (!heroMedia || dotVeils.length === 0) return;
+    const rect = heroMedia.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const imgW = 1344;
+    const imgH = 756;
+    const scale = Math.max(rect.width / imgW, rect.height / imgH);
+    const drawnW = imgW * scale;
+    const drawnH = imgH * scale;
+    const offsetX = (rect.width - drawnW) * 0.68;
+    const offsetY = (rect.height - drawnH) * 0.5;
+
+    dotVeils.forEach((veil) => {
+      const ix = parseFloat(veil.getAttribute('data-img-x') || '0');
+      const iy = parseFloat(veil.getAttribute('data-img-y') || '0');
+      veil.style.left = `${offsetX + ix * drawnW}px`;
+      veil.style.top = `${offsetY + iy * drawnH}px`;
+    });
+  };
+
+  if (dotVeils.length > 0) {
+    positionDotVeils();
+    window.addEventListener('resize', positionDotVeils, { passive: true });
+    window.addEventListener('mehrom:home-active', positionDotVeils);
+  }
+
+  /* ------------------------------------------------------------------------
      Scroll Reveal Choreography (Respects prefers-reduced-motion)
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('.reveal');
