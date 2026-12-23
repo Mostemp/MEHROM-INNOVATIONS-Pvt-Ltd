@@ -571,17 +571,7 @@
       ny,
       phase: (idx * 0.73) % (Math.PI * 2),
       speed: 0.025 + (idx % 5) * 0.008,
-      baseSize: idx < 10 ? 18 : 13
-    }));
-
-    // Live signal pulses traveling between neighboring real stars on Africa
-    const pulses = [
-      [0, 2], [2, 4], [4, 6], [1, 8], [8, 17], [3, 11], [13, 16], [23, 22], [22, 24], [14, 19]
-    ].map(([fromIdx, toIdx], i) => ({
-      from: AFRICA_STARS[fromIdx],
-      to: AFRICA_STARS[toIdx],
-      t: (i * 0.13) % 1,
-      speed: 0.0055 + (i % 3) * 0.0018
+      baseSize: idx < 10 ? 15 : 11
     }));
 
     let layout = { offsetX: 0, offsetY: 0, drawnW: 1344, drawnH: 756 };
@@ -607,63 +597,32 @@
 
       ctx.clearRect(0, 0, cw, ch);
 
-      // 1. Twinkle each real star on Africa with soft radial bloom + 4-point flare
+      // Twinkle each real star on Africa with a crisp 4-point star flare and tight core
       AFRICA_STARS.forEach((s) => {
         s.phase += s.speed;
         const wave = (Math.sin(s.phase) + 1) * 0.5; // 0..1
-        const intensity = Math.pow(wave, 1.6); // sharper star flare
-        if (intensity < 0.05) return;
+        const intensity = Math.pow(wave, 1.8);
+        if (intensity < 0.12) return;
 
         const sx = layout.offsetX + s.nx * layout.drawnW;
         const sy = layout.offsetY + s.ny * layout.drawnH;
-        const radius = s.baseSize * (0.55 + 0.75 * intensity);
+        const arm = s.baseSize * (0.5 + 0.75 * intensity);
 
-        // Soft golden halo
-        const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius);
-        grad.addColorStop(0, `rgba(255, 250, 220, ${0.95 * intensity})`);
-        grad.addColorStop(0.28, `rgba(246, 220, 131, ${0.65 * intensity})`);
-        grad.addColorStop(1, 'rgba(212, 167, 56, 0)');
-        ctx.fillStyle = grad;
+        // Tight pinpoint star core
+        ctx.fillStyle = `rgba(255, 250, 220, ${0.9 * intensity})`;
         ctx.beginPath();
-        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.arc(sx, sy, 1.6 + 1.2 * intensity, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp 4-point star cross flare when bright
-        if (intensity > 0.35) {
-          const arm = radius * 1.15;
-          ctx.strokeStyle = `rgba(255, 246, 200, ${0.72 * intensity})`;
-          ctx.lineWidth = 1.1;
-          ctx.beginPath();
-          ctx.moveTo(sx - arm, sy);
-          ctx.lineTo(sx + arm, sy);
-          ctx.moveTo(sx, sy - arm);
-          ctx.lineTo(sx, sy + arm);
-          ctx.stroke();
-        }
-      });
-
-      // 2. Live golden light pulses traveling between real star hubs
-      pulses.forEach((p) => {
-        p.t += p.speed;
-        if (p.t > 1) p.t = 0;
-
-        const x1 = layout.offsetX + p.from.nx * layout.drawnW;
-        const y1 = layout.offsetY + p.from.ny * layout.drawnH;
-        const x2 = layout.offsetX + p.to.nx * layout.drawnW;
-        const y2 = layout.offsetY + p.to.ny * layout.drawnH;
-
-        const px = x1 + (x2 - x1) * p.t;
-        const py = y1 + (y2 - y1) * p.t;
-        const edgeFade = Math.sin(p.t * Math.PI);
-
-        const pGrad = ctx.createRadialGradient(px, py, 0, px, py, 9);
-        pGrad.addColorStop(0, `rgba(255, 250, 215, ${0.95 * edgeFade})`);
-        pGrad.addColorStop(0.5, `rgba(242, 210, 114, ${0.55 * edgeFade})`);
-        pGrad.addColorStop(1, 'rgba(212, 167, 56, 0)');
-        ctx.fillStyle = pGrad;
+        // Crisp 4-point star rays
+        ctx.strokeStyle = `rgba(255, 244, 192, ${0.82 * intensity})`;
+        ctx.lineWidth = 1.15;
         ctx.beginPath();
-        ctx.arc(px, py, 9, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(sx - arm, sy);
+        ctx.lineTo(sx + arm, sy);
+        ctx.moveTo(sx, sy - arm);
+        ctx.lineTo(sx, sy + arm);
+        ctx.stroke();
       });
 
       rafId = requestAnimationFrame(drawStars);
