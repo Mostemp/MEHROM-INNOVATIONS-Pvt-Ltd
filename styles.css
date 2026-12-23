@@ -587,17 +587,18 @@ body.is-subview section[data-view]:not(#top) {
   height: 100%;
   object-fit: cover;
   object-position: 68% center;
-  opacity: 0.88;
+  opacity: 1;
+  filter: contrast(1.16) saturate(1.42) brightness(1.15);
 }
 
-/* Seamless royal-purple mask for high-contrast readability */
+/* Keep left text zone readable while letting golden Africa & bottom skyline shine clearly */
 .hero-media::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #1E0538 0%, rgba(43, 7, 79, 0.92) 38%, rgba(43, 7, 79, 0.56) 68%, rgba(43, 7, 79, 0.25) 100%),
-    linear-gradient(180deg, rgba(30, 5, 56, 0.65) 0%, rgba(43, 7, 79, 0.14) 45%, #1E0538 100%);
+    linear-gradient(90deg, rgba(30, 5, 56, 0.94) 0%, rgba(30, 5, 56, 0.78) 32%, rgba(43, 7, 79, 0.22) 56%, rgba(43, 7, 79, 0) 78%),
+    linear-gradient(180deg, rgba(30, 5, 56, 0.52) 0%, rgba(30, 5, 56, 0) 24%, rgba(30, 5, 56, 0) 86%, rgba(30, 5, 56, 0.42) 100%);
 }
 
 /* Subtle architectural grid accent on left edge */
@@ -689,7 +690,7 @@ body.is-subview section[data-view]:not(#top) {
   position: relative;
   z-index: 2;
   border-top: 1px solid var(--border-dark);
-  background-color: rgba(30, 5, 56, 0.78);
+  background-color: rgba(30, 5, 56, 0.58);
   backdrop-filter: blur(8px);
 }
 
