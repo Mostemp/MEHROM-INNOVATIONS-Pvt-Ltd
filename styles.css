@@ -650,17 +650,27 @@ body.is-subview section[data-view]:not(#top) {
   }
 }
 
+.hero-star-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
 /* Soft sky-matched radial veils positioned over the 3 outlying dot clusters so they appear and disappear */
 .hero-dot-veil {
   position: absolute;
-  z-index: 2;
-  width: 64px;
-  height: 64px;
+  z-index: 4;
+  width: 68px;
+  height: 68px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(22, 14, 42, 0.98) 0%, rgba(22, 14, 42, 0.88) 42%, rgba(22, 14, 42, 0) 74%);
-  animation: dotFadeVeil 3.8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(17, 12, 34, 1) 0%, rgba(17, 12, 34, 0.92) 44%, rgba(17, 12, 34, 0) 76%);
+  animation: dotFadeVeil 3.2s ease-in-out infinite;
 }
 
 .hero-dot-veil--mr {

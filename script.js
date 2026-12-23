@@ -559,6 +559,154 @@
   }
 
   /* ------------------------------------------------------------------------
+     Live Twinkling Stars & Signal Pulses on Real Africa Hubs
+     ------------------------------------------------------------------------ */
+  const starCanvas = document.getElementById('hero-star-canvas');
+  const heroSection = document.getElementById('top');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (starCanvas && heroMedia && heroSection && !prefersReduced) {
+    const ctx = starCanvas.getContext('2d');
+    let cw = 0;
+    let ch = 0;
+    let rafId = null;
+
+    // Exact normalized (x, y) coordinates of the 28 brightest star hubs in hero-africa-tech.png
+    const AFRICA_STARS = [
+      [0.7121, 0.6746], [0.6004, 0.3532], [0.7054, 0.5476], [0.7143, 0.2183],
+      [0.8170, 0.5238], [0.8013, 0.6190], [0.8728, 0.6389], [0.5781, 0.2103],
+      [0.6406, 0.4167], [0.8237, 0.4802], [0.5625, 0.2500], [0.6875, 0.1905],
+      [0.6429, 0.1349], [0.7054, 0.1627], [0.7679, 0.6905], [0.6786, 0.1508],
+      [0.7388, 0.1706], [0.6763, 0.3849], [0.6138, 0.4048], [0.7969, 0.7103],
+      [0.7835, 0.4921], [0.7924, 0.1905], [0.8348, 0.3889], [0.7634, 0.2659],
+      [0.8661, 0.4484], [0.6763, 0.2778], [0.6964, 0.4325], [0.8036, 0.5833]
+    ].map(([nx, ny], idx) => ({
+      nx,
+      ny,
+      phase: (idx * 0.73) % (Math.PI * 2),
+      speed: 0.025 + (idx % 5) * 0.008,
+      baseSize: idx < 10 ? 18 : 13
+    }));
+
+    // Live signal pulses traveling between neighboring real stars on Africa
+    const pulses = [
+      [0, 2], [2, 4], [4, 6], [1, 8], [8, 17], [3, 11], [13, 16], [23, 22], [22, 24], [14, 19]
+    ].map(([fromIdx, toIdx], i) => ({
+      from: AFRICA_STARS[fromIdx],
+      to: AFRICA_STARS[toIdx],
+      t: (i * 0.13) % 1,
+      speed: 0.0055 + (i % 3) * 0.0018
+    }));
+
+    let layout = { offsetX: 0, offsetY: 0, drawnW: 1344, drawnH: 756 };
+
+    const updateStarCanvasSize = () => {
+      const rect = heroMedia.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = rect.width;
+      ch = rect.height;
+      starCanvas.width = Math.floor(cw * dpr);
+      starCanvas.height = Math.floor(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const imgW = 1344;
+      const imgH = 756;
+      const scale = Math.max(cw / imgW, ch / imgH);
+      const drawnW = imgW * scale;
+      const drawnH = imgH * scale;
+      layout = {
+        offsetX: (cw - drawnW) * 0.68,
+        offsetY: (ch - drawnH) * 0.5,
+        drawnW,
+        drawnH
+      };
+    };
+
+    const drawStars = () => {
+      if (heroSection.hidden) {
+        rafId = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, cw, ch);
+
+      // 1. Twinkle each real star on Africa with soft radial bloom + 4-point flare
+      AFRICA_STARS.forEach((s) => {
+        s.phase += s.speed;
+        const wave = (Math.sin(s.phase) + 1) * 0.5; // 0..1
+        const intensity = Math.pow(wave, 1.6); // sharper star flare
+        if (intensity < 0.05) return;
+
+        const sx = layout.offsetX + s.nx * layout.drawnW;
+        const sy = layout.offsetY + s.ny * layout.drawnH;
+        const radius = s.baseSize * (0.55 + 0.75 * intensity);
+
+        // Soft golden halo
+        const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, radius);
+        grad.addColorStop(0, `rgba(255, 250, 220, ${0.95 * intensity})`);
+        grad.addColorStop(0.28, `rgba(246, 220, 131, ${0.65 * intensity})`);
+        grad.addColorStop(1, 'rgba(212, 167, 56, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp 4-point star cross flare when bright
+        if (intensity > 0.35) {
+          const arm = radius * 1.15;
+          ctx.strokeStyle = `rgba(255, 246, 200, ${0.72 * intensity})`;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(sx - arm, sy);
+          ctx.lineTo(sx + arm, sy);
+          ctx.moveTo(sx, sy - arm);
+          ctx.lineTo(sx, sy + arm);
+          ctx.stroke();
+        }
+      });
+
+      // 2. Live golden light pulses traveling between real star hubs
+      pulses.forEach((p) => {
+        p.t += p.speed;
+        if (p.t > 1) p.t = 0;
+
+        const x1 = layout.offsetX + p.from.nx * layout.drawnW;
+        const y1 = layout.offsetY + p.from.ny * layout.drawnH;
+        const x2 = layout.offsetX + p.to.nx * layout.drawnW;
+        const y2 = layout.offsetY + p.to.ny * layout.drawnH;
+
+        const px = x1 + (x2 - x1) * p.t;
+        const py = y1 + (y2 - y1) * p.t;
+        const edgeFade = Math.sin(p.t * Math.PI);
+
+        const pGrad = ctx.createRadialGradient(px, py, 0, px, py, 9);
+        pGrad.addColorStop(0, `rgba(255, 250, 215, ${0.95 * edgeFade})`);
+        pGrad.addColorStop(0.5, `rgba(242, 210, 114, ${0.55 * edgeFade})`);
+        pGrad.addColorStop(1, 'rgba(212, 167, 56, 0)');
+        ctx.fillStyle = pGrad;
+        ctx.beginPath();
+        ctx.arc(px, py, 9, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      rafId = requestAnimationFrame(drawStars);
+    };
+
+    const startStarLoop = () => {
+      if (!rafId && !heroSection.hidden) {
+        updateStarCanvasSize();
+        rafId = requestAnimationFrame(drawStars);
+      }
+    };
+
+    window.addEventListener('resize', updateStarCanvasSize, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(startStarLoop, 50));
+    window.addEventListener('mehrom:home-active', startStarLoop);
+    startStarLoop();
+  }
+
+  /* ------------------------------------------------------------------------
      Scroll Reveal Choreography (Respects prefers-reduced-motion)
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('.reveal');
