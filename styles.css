@@ -4,30 +4,31 @@
    ========================================================================== */
 
 :root {
-  /* Brand Palette */
-  --plum-950: #140524;
-  --plum-900: #1F0936;
-  --plum-800: #2E0B52;
-  --plum-700: #4A1778;
+  /* Official Flyer Brand Palette — Royal Purple & Metallic Gold */
+  --plum-950: #1E0538;
+  --plum-900: #2B074F;
+  --plum-800: #3D0C6E;
+  --plum-700: #591696;
 
-  --gold-700: #7A5C0A;
-  --gold-600: #997412; /* WCAG AA on light alabaster/white */
-  --gold-500: #C9A227;
-  --gold-300: #E8C962;
-  --gold-100: #F5E8BC;
+  --gold-700: #855F0C;
+  --gold-600: #9E7312; /* WCAG AA on light canvas/white */
+  --gold-500: #D4A738;
+  --gold-300: #F2D272;
+  --gold-100: #FAF0CA;
+  --gold-gradient: linear-gradient(135deg, #F6DC83 0%, #D4A738 52%, #B5861E 100%);
 
   /* Neutrals */
-  --canvas-light: #FAF8F5;
+  --canvas-light: #F9F6FC;
   --surface-white: #FFFFFF;
-  --border-light: #E6DFD3;
-  --border-light-strong: #D4C8B4;
-  --border-dark: rgba(232, 201, 98, 0.22);
-  --border-dark-subtle: rgba(244, 239, 248, 0.11);
+  --border-light: #E2D8EE;
+  --border-light-strong: #CBB9DF;
+  --border-dark: rgba(242, 210, 114, 0.28);
+  --border-dark-subtle: rgba(244, 239, 248, 0.14);
 
-  --ink-light: #241B2F;
-  --muted-light: #5C5069;
-  --ink-dark: #F4EFF8;
-  --muted-dark: #C3B6D3;
+  --ink-light: #22083D;
+  --muted-light: #56426E;
+  --ink-dark: #FFFFFF;
+  --muted-dark: #D5C8E6;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -264,15 +265,17 @@ ul, ol {
 }
 
 .btn--gold {
-  background-color: var(--gold-500);
+  background: var(--gold-gradient);
   color: var(--plum-950);
   border-color: var(--gold-500);
+  box-shadow: 0 2px 10px rgba(212, 167, 56, 0.22);
 }
 
 .btn--gold:hover {
-  background-color: var(--gold-300);
+  background: linear-gradient(135deg, #FAEAAC 0%, #E5B946 55%, #C99A2E 100%);
   border-color: var(--gold-300);
   transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(212, 167, 56, 0.34);
 }
 
 .btn--gold:active {
@@ -351,7 +354,7 @@ ul, ol {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(20, 5, 36, 0.9);
+  background-color: rgba(30, 5, 56, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--border-dark);
@@ -454,7 +457,7 @@ ul, ol {
   top: var(--header-height);
   left: 0;
   right: 0;
-  background-color: rgba(20, 5, 36, 0.98);
+  background-color: rgba(30, 5, 56, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-dark);
@@ -533,14 +536,14 @@ ul, ol {
   opacity: 0.88;
 }
 
-/* Seamless editorial obsidian-plum mask for high-contrast readability */
+/* Seamless royal-purple mask for high-contrast readability */
 .hero-media::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, #140524 0%, rgba(20, 5, 36, 0.94) 36%, rgba(20, 5, 36, 0.56) 66%, rgba(20, 5, 36, 0.28) 100%),
-    linear-gradient(180deg, rgba(20, 5, 36, 0.65) 0%, rgba(20, 5, 36, 0.12) 45%, #140524 100%);
+    linear-gradient(90deg, #1E0538 0%, rgba(43, 7, 79, 0.92) 38%, rgba(43, 7, 79, 0.56) 68%, rgba(43, 7, 79, 0.25) 100%),
+    linear-gradient(180deg, rgba(30, 5, 56, 0.65) 0%, rgba(43, 7, 79, 0.14) 45%, #1E0538 100%);
 }
 
 /* Subtle architectural grid accent on left edge */
@@ -632,7 +635,7 @@ ul, ol {
   position: relative;
   z-index: 2;
   border-top: 1px solid var(--border-dark);
-  background-color: rgba(20, 5, 36, 0.72);
+  background-color: rgba(30, 5, 56, 0.78);
   backdrop-filter: blur(8px);
 }
 
@@ -869,10 +872,10 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border-light);
-  background-color: var(--canvas-light);
-  color: var(--plum-800);
-  border-radius: var(--radius-xs);
+  border: 1px solid rgba(212, 167, 56, 0.45);
+  background-color: var(--plum-800);
+  color: #FFFFFF;
+  border-radius: var(--radius-md);
   transition: border-color var(--transition-med), background-color var(--transition-med), color var(--transition-med);
 }
 
@@ -883,9 +886,9 @@ ul, ol {
 
 .service-card:hover .service-icon-wrap,
 .service-card:focus-visible .service-icon-wrap {
-  border-color: var(--border-dark);
-  background-color: rgba(232, 201, 98, 0.08);
-  color: var(--gold-300);
+  border-color: var(--gold-300);
+  background: var(--gold-gradient);
+  color: var(--plum-950);
 }
 
 .service-index {
