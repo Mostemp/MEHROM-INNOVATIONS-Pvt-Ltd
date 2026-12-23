@@ -190,6 +190,10 @@
     if (options.scrollTop) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
+
+    if (targetView === 'top') {
+      window.dispatchEvent(new CustomEvent('mehrom:home-active'));
+    }
   };
 
   // Route all internal hash links targeting a standalone view
@@ -519,6 +523,165 @@
       formStatus.hidden = false;
       formStatus.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     Live Hero Canvas: Glowing Africa Nodes, Moving Gold Lines & Building Lights
+     ------------------------------------------------------------------------ */
+  const heroCanvas = document.getElementById('hero-live-canvas');
+  const heroSection = document.getElementById('top');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (heroCanvas && heroSection && !prefersReducedMotion) {
+    const ctx = heroCanvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+
+    // 1. Network nodes concentrated over Africa (right 52%..92%, y 10%..72%)
+    const nodes = Array.from({ length: 36 }, (_, i) => ({
+      xPct: 0.48 + ((i * 37) % 44) / 100 + (Math.random() * 0.04 - 0.02),
+      yPct: 0.1 + ((i * 53) % 60) / 100 + (Math.random() * 0.04 - 0.02),
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025,
+      maxR: 1.8 + Math.random() * 2.2
+    }));
+
+    // 2. Moving golden signal lines across Africa & skyline horizon
+    const streams = Array.from({ length: 7 }, (_, i) => ({
+      progress: Math.random(),
+      speed: 0.0022 + Math.random() * 0.0025,
+      x1Pct: i < 4 ? 0.48 + Math.random() * 0.18 : 0.25 + Math.random() * 0.25,
+      y1Pct: i < 4 ? 0.15 + Math.random() * 0.42 : 0.78 + Math.random() * 0.12,
+      x2Pct: i < 4 ? 0.72 + Math.random() * 0.2 : 0.76 + Math.random() * 0.2,
+      y2Pct: i < 4 ? 0.18 + Math.random() * 0.45 : 0.72 + Math.random() * 0.16,
+      arc: (Math.random() - 0.5) * 0.16
+    }));
+
+    // 3. Building window lights turning on and off along the lower skyline
+    const buildingLights = Array.from({ length: 44 }, (_, i) => ({
+      xPct: 0.26 + ((i * 29) % 70) / 100 + (Math.random() * 0.02 - 0.01),
+      yPct: 0.74 + ((i * 19) % 21) / 100,
+      w: 2 + (i % 2),
+      h: 2 + ((i + 1) % 2),
+      on: Math.random() > 0.45,
+      timer: Math.floor(Math.random() * 140),
+      interval: 55 + Math.floor(Math.random() * 140),
+      alpha: Math.random()
+    }));
+
+    const resizeCanvas = () => {
+      const rect = heroSection.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      heroCanvas.width = Math.floor(width * dpr);
+      heroCanvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = () => {
+      if (heroSection.hidden) {
+        rafId = null;
+        return;
+      }
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Draw appearing & disappearing glowing dots over Africa
+      nodes.forEach((n) => {
+        n.phase += n.speed;
+        const pulse = (Math.sin(n.phase) + 1) * 0.5; // 0 -> 1 -> 0
+        if (pulse < 0.06) return;
+
+        const x = n.xPct * width;
+        const y = n.yPct * height;
+        const r = n.maxR * (0.45 + 0.55 * pulse);
+
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, r * 4.5);
+        grad.addColorStop(0, `rgba(255, 246, 198, ${0.9 * pulse})`);
+        grad.addColorStop(0.35, `rgba(242, 210, 114, ${0.55 * pulse})`);
+        grad.addColorStop(1, 'rgba(212, 167, 56, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, r * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Draw moving golden data streams across Africa & skyline
+      streams.forEach((s) => {
+        s.progress += s.speed;
+        if (s.progress > 1.2) {
+          s.progress = -0.2;
+        }
+
+        const x1 = s.x1Pct * width;
+        const y1 = s.y1Pct * height;
+        const x2 = s.x2Pct * width;
+        const y2 = s.y2Pct * height;
+        const cx = (x1 + x2) * 0.5;
+        const cy = (y1 + y2) * 0.5 + s.arc * height;
+
+        const steps = 16;
+        const head = s.progress;
+        const tail = head - 0.24;
+
+        ctx.lineCap = 'round';
+        for (let i = 0; i < steps; i++) {
+          const t0 = tail + (i / steps) * (head - tail);
+          const t1 = tail + ((i + 1) / steps) * (head - tail);
+          if (t1 < 0 || t0 > 1) continue;
+
+          const ct0 = Math.max(0, Math.min(1, t0));
+          const ct1 = Math.max(0, Math.min(1, t1));
+
+          const px0 = (1 - ct0) * (1 - ct0) * x1 + 2 * (1 - ct0) * ct0 * cx + ct0 * ct0 * x2;
+          const py0 = (1 - ct0) * (1 - ct0) * y1 + 2 * (1 - ct0) * ct0 * cy + ct0 * ct0 * y2;
+          const px1 = (1 - ct1) * (1 - ct1) * x1 + 2 * (1 - ct1) * ct1 * cx + ct1 * ct1 * x2;
+          const py1 = (1 - ct1) * (1 - ct1) * y1 + 2 * (1 - ct1) * ct1 * cy + ct1 * ct1 * y2;
+
+          const fade = (i + 1) / steps;
+          ctx.strokeStyle = `rgba(255, 232, 150, ${0.72 * fade})`;
+          ctx.lineWidth = 1 + 1.4 * fade;
+          ctx.beginPath();
+          ctx.moveTo(px0, py0);
+          ctx.lineTo(px1, py1);
+          ctx.stroke();
+        }
+      });
+
+      // Draw building lights switching on and off
+      buildingLights.forEach((b) => {
+        b.timer += 1;
+        if (b.timer >= b.interval) {
+          b.timer = 0;
+          b.on = !b.on;
+        }
+        const target = b.on ? 0.92 : 0.05;
+        b.alpha += (target - b.alpha) * 0.08;
+        if (b.alpha < 0.08) return;
+
+        const bx = b.xPct * width;
+        const by = b.yPct * height;
+        ctx.fillStyle = `rgba(255, 236, 170, ${b.alpha})`;
+        ctx.fillRect(bx, by, b.w, b.h);
+      });
+
+      rafId = requestAnimationFrame(drawFrame);
+    };
+
+    const startHeroLoop = () => {
+      if (!rafId && !heroSection.hidden) {
+        resizeCanvas();
+        rafId = requestAnimationFrame(drawFrame);
+      }
+    };
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('hashchange', () => setTimeout(startHeroLoop, 50));
+    window.addEventListener('mehrom:home-active', startHeroLoop);
+    startHeroLoop();
   }
 
   /* ------------------------------------------------------------------------
