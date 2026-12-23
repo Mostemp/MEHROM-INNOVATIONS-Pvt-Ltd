@@ -526,11 +526,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     Position Outlying Dot Blink Veils Over hero-africa-tech.png (object-fit: cover)
+     Live Twinkling Stars & Signal Pulses on Real Africa Hubs
      ------------------------------------------------------------------------ */
-  const dotVeils = Array.from(document.querySelectorAll('.hero-dot-veil'));
   const heroMedia = document.querySelector('.hero-media');
   const heroBaseImg = document.querySelector('.hero-img-base');
+  const starCanvas = document.getElementById('hero-star-canvas');
+  const heroSection = document.getElementById('top');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const getHeroImageLayout = (w, h) => {
     const imgW = 1344;
@@ -548,34 +550,6 @@
       drawnH
     };
   };
-
-  const positionDotVeils = () => {
-    if (!heroMedia || dotVeils.length === 0) return;
-    const rect = heroMedia.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-
-    const { offsetX, offsetY, drawnW, drawnH } = getHeroImageLayout(rect.width, rect.height);
-
-    dotVeils.forEach((veil) => {
-      const ix = parseFloat(veil.getAttribute('data-img-x') || '0');
-      const iy = parseFloat(veil.getAttribute('data-img-y') || '0');
-      veil.style.left = `${offsetX + ix * drawnW}px`;
-      veil.style.top = `${offsetY + iy * drawnH}px`;
-    });
-  };
-
-  if (dotVeils.length > 0) {
-    positionDotVeils();
-    window.addEventListener('resize', positionDotVeils, { passive: true });
-    window.addEventListener('mehrom:home-active', positionDotVeils);
-  }
-
-  /* ------------------------------------------------------------------------
-     Live Twinkling Stars & Signal Pulses on Real Africa Hubs
-     ------------------------------------------------------------------------ */
-  const starCanvas = document.getElementById('hero-star-canvas');
-  const heroSection = document.getElementById('top');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (starCanvas && heroMedia && heroSection && !prefersReduced) {
     const ctx = starCanvas.getContext('2d');
