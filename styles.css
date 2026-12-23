@@ -349,7 +349,7 @@ ul, ol {
   height: var(--header-height);
   display: flex;
   align-items: center;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgba(242, 210, 114, 0.28);
   transition: background-color var(--transition-med), border-color var(--transition-med), backdrop-filter var(--transition-med);
 }
 
