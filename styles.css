@@ -583,15 +583,17 @@ body.is-subview section[data-view]:not(#top) {
   top: var(--header-height);
   left: 0;
   right: 0;
-  bottom: 52px;
+  bottom: 46px;
   z-index: 0;
   pointer-events: none;
 }
 
 @media (min-width: 960px) {
   .hero-media {
-    left: 44%;
-    right: 1.5%;
+    left: 36%;
+    right: 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000 32%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000 32%, #000 94%, transparent 100%);
   }
 
   .hero-media img {
@@ -719,15 +721,14 @@ body.is-subview section[data-view]:not(#top) {
   }
 }
 
-/* Soft edge blend so hero-media merges seamlessly into #1E0538 */
+/* Subtle top & bottom edge blend into #1E0538 without creating any hard vertical seam */
 .hero-media::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, #1E0538 0%, rgba(30, 5, 56, 0.72) 12%, rgba(30, 5, 56, 0) 28%, rgba(30, 5, 56, 0) 90%, #1E0538 100%),
-    linear-gradient(180deg, #1E0538 0%, rgba(30, 5, 56, 0) 12%, rgba(30, 5, 56, 0) 88%, #1E0538 100%);
+    linear-gradient(180deg, #1E0538 0%, rgba(30, 5, 56, 0) 10%, rgba(30, 5, 56, 0) 88%, #1E0538 100%);
 }
 
 .hero-content {
@@ -735,9 +736,8 @@ body.is-subview section[data-view]:not(#top) {
   z-index: 2;
   flex: 1;
   display: flex;
-  align-items: flex-start;
-  padding-top: clamp(1.1rem, 2.2vw, 1.75rem);
-  padding-bottom: clamp(3rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: clamp(1.15rem, 2.5vw, 2rem);
 }
 
 .hero-inner {
@@ -836,7 +836,7 @@ body.is-subview section[data-view]:not(#top) {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem 2rem;
-  padding-block: 1.1rem;
+  padding-block: 0.8rem;
 }
 
 .hero-pillars-text {
