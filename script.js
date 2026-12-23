@@ -712,7 +712,6 @@
      Scroll Reveal Choreography (Respects prefers-reduced-motion)
      ------------------------------------------------------------------------ */
   const revealEls = document.querySelectorAll('.reveal');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (prefersReduced || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
