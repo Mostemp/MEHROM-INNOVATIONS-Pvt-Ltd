@@ -583,32 +583,71 @@ body.is-subview section[data-view]:not(#top) {
 }
 
 .hero-media img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 68% center;
   opacity: 1;
-  filter: contrast(1.16) saturate(1.42) brightness(1.15);
-  animation: africaGlow 6s ease-in-out infinite alternate;
+  transform-origin: 68% 45%;
 }
 
-@keyframes africaGlow {
+.hero-img-base {
+  filter: contrast(1.16) saturate(1.42) brightness(1.14);
+  animation: africaLiving 14s ease-in-out infinite alternate;
+}
+
+/* Illuminates only the existing golden lines, dots & building lights inside hero-africa-tech.png */
+.hero-img-shimmer {
+  z-index: 1;
+  mix-blend-mode: screen;
+  filter: contrast(1.45) saturate(1.75) brightness(1.32);
+  opacity: 0.72;
+  -webkit-mask-image:
+    radial-gradient(circle 220px at 65% 38%, rgba(0, 0, 0, 1) 0%, transparent 72%),
+    linear-gradient(115deg, transparent 20%, rgba(0, 0, 0, 0.95) 50%, transparent 80%);
+  mask-image:
+    radial-gradient(circle 220px at 65% 38%, rgba(0, 0, 0, 1) 0%, transparent 72%),
+    linear-gradient(115deg, transparent 20%, rgba(0, 0, 0, 0.95) 50%, transparent 80%);
+  -webkit-mask-size: 200% 200%, 240% 100%;
+  mask-size: 200% 200%, 240% 100%;
+  animation:
+    africaLiving 14s ease-in-out infinite alternate,
+    africaShimmerSweep 8s ease-in-out infinite alternate;
+}
+
+@keyframes africaLiving {
   0% {
+    transform: scale(1) translate3d(0, 0, 0);
     filter: contrast(1.15) saturate(1.38) brightness(1.12);
   }
+  50% {
+    transform: scale(1.022) translate3d(-0.4%, -0.35%, 0);
+    filter: contrast(1.2) saturate(1.52) brightness(1.2);
+  }
   100% {
+    transform: scale(1.038) translate3d(0.35%, 0.25%, 0);
     filter: contrast(1.22) saturate(1.56) brightness(1.24);
   }
 }
 
-.hero-live-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  pointer-events: none;
-  mix-blend-mode: screen;
+@keyframes africaShimmerSweep {
+  0% {
+    opacity: 0.35;
+    -webkit-mask-position: 0% 20%, 0% 50%;
+    mask-position: 0% 20%, 0% 50%;
+  }
+  50% {
+    opacity: 0.85;
+    -webkit-mask-position: 85% 65%, 65% 50%;
+    mask-position: 85% 65%, 65% 50%;
+  }
+  100% {
+    opacity: 0.45;
+    -webkit-mask-position: 35% 95%, 100% 50%;
+    mask-position: 35% 95%, 100% 50%;
+  }
 }
 
 /* Keep left text zone readable while letting golden Africa & bottom skyline shine clearly */
@@ -616,7 +655,7 @@ body.is-subview section[data-view]:not(#top) {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   background:
     linear-gradient(90deg, rgba(30, 5, 56, 0.94) 0%, rgba(30, 5, 56, 0.78) 32%, rgba(43, 7, 79, 0.22) 56%, rgba(43, 7, 79, 0) 78%),
     linear-gradient(180deg, rgba(30, 5, 56, 0.52) 0%, rgba(30, 5, 56, 0) 24%, rgba(30, 5, 56, 0) 86%, rgba(30, 5, 56, 0.42) 100%);
