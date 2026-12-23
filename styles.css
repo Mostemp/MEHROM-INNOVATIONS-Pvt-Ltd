@@ -590,10 +590,10 @@ body.is-subview section[data-view]:not(#top) {
 
 @media (min-width: 960px) {
   .hero-media {
-    left: 36%;
+    left: 26%;
     right: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000 32%, #000 94%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.7) 14%, #000 32%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 18%, #000 36%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 18%, #000 36%, #000 95%, transparent 100%);
   }
 
   .hero-media img {
