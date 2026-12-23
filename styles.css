@@ -588,6 +588,12 @@ body.is-subview section[data-view]:not(#top) {
   pointer-events: none;
 }
 
+@media (min-width: 1024px) {
+  .hero-media {
+    left: clamp(200px, 24vw, 360px);
+  }
+}
+
 .hero-media img {
   position: absolute;
   inset: 0;
@@ -707,15 +713,15 @@ body.is-subview section[data-view]:not(#top) {
   }
 }
 
-/* Keep left text zone readable while letting golden Africa & bottom skyline shine clearly */
+/* Keep left text zone readable & feather left edge while letting golden Africa & bottom skyline shine clearly */
 .hero-media::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, rgba(30, 5, 56, 0.94) 0%, rgba(30, 5, 56, 0.78) 32%, rgba(43, 7, 79, 0.22) 56%, rgba(43, 7, 79, 0) 78%),
-    linear-gradient(180deg, rgba(30, 5, 56, 0.52) 0%, rgba(30, 5, 56, 0) 24%, rgba(30, 5, 56, 0) 86%, rgba(30, 5, 56, 0.42) 100%);
+    linear-gradient(90deg, #1E0538 0%, rgba(30, 5, 56, 0.78) 10%, rgba(43, 7, 79, 0.2) 26%, rgba(43, 7, 79, 0) 45%),
+    linear-gradient(180deg, rgba(30, 5, 56, 0.42) 0%, rgba(30, 5, 56, 0) 20%, rgba(30, 5, 56, 0) 86%, rgba(30, 5, 56, 0.42) 100%);
 }
 
 .hero-content {
@@ -729,7 +735,7 @@ body.is-subview section[data-view]:not(#top) {
 }
 
 .hero-inner {
-  max-width: 720px;
+  max-width: 640px;
 }
 
 .hero-badge {
