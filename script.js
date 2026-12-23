@@ -530,19 +530,31 @@
      ------------------------------------------------------------------------ */
   const dotVeils = Array.from(document.querySelectorAll('.hero-dot-veil'));
   const heroMedia = document.querySelector('.hero-media');
+  const heroBaseImg = document.querySelector('.hero-img-base');
+
+  const getHeroImageLayout = (w, h) => {
+    const imgW = 1344;
+    const imgH = 756;
+    const isContain = heroBaseImg && window.getComputedStyle(heroBaseImg).objectFit === 'contain';
+    const scale = isContain ? Math.min(w / imgW, h / imgH) : Math.max(w / imgW, h / imgH);
+    const drawnW = imgW * scale;
+    const drawnH = imgH * scale;
+    const posX = isContain ? 1.0 : 0.68;
+    const posY = 0.5;
+    return {
+      offsetX: (w - drawnW) * posX,
+      offsetY: (h - drawnH) * posY,
+      drawnW,
+      drawnH
+    };
+  };
 
   const positionDotVeils = () => {
     if (!heroMedia || dotVeils.length === 0) return;
     const rect = heroMedia.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
 
-    const imgW = 1344;
-    const imgH = 756;
-    const scale = Math.max(rect.width / imgW, rect.height / imgH);
-    const drawnW = imgW * scale;
-    const drawnH = imgH * scale;
-    const offsetX = (rect.width - drawnW) * 0.68;
-    const offsetY = (rect.height - drawnH) * 0.5;
+    const { offsetX, offsetY, drawnW, drawnH } = getHeroImageLayout(rect.width, rect.height);
 
     dotVeils.forEach((veil) => {
       const ix = parseFloat(veil.getAttribute('data-img-x') || '0');
@@ -610,17 +622,7 @@
       starCanvas.height = Math.floor(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const imgW = 1344;
-      const imgH = 756;
-      const scale = Math.max(cw / imgW, ch / imgH);
-      const drawnW = imgW * scale;
-      const drawnH = imgH * scale;
-      layout = {
-        offsetX: (cw - drawnW) * 0.68,
-        offsetY: (ch - drawnH) * 0.5,
-        drawnW,
-        drawnH
-      };
+      layout = getHeroImageLayout(cw, ch);
     };
 
     const drawStars = () => {

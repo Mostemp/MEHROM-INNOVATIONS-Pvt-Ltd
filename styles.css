@@ -583,14 +583,20 @@ body.is-subview section[data-view]:not(#top) {
   top: var(--header-height);
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 52px;
   z-index: 0;
   pointer-events: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   .hero-media {
-    left: clamp(200px, 24vw, 360px);
+    left: 44%;
+    right: 1.5%;
+  }
+
+  .hero-media img {
+    object-fit: contain;
+    object-position: right center;
   }
 }
 
@@ -713,15 +719,15 @@ body.is-subview section[data-view]:not(#top) {
   }
 }
 
-/* Keep left text zone readable & feather left edge while letting golden Africa & bottom skyline shine clearly */
+/* Soft edge blend so hero-media merges seamlessly into #1E0538 */
 .hero-media::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, #1E0538 0%, rgba(30, 5, 56, 0.78) 10%, rgba(43, 7, 79, 0.2) 26%, rgba(43, 7, 79, 0) 45%),
-    linear-gradient(180deg, rgba(30, 5, 56, 0.42) 0%, rgba(30, 5, 56, 0) 20%, rgba(30, 5, 56, 0) 86%, rgba(30, 5, 56, 0.42) 100%);
+    linear-gradient(90deg, #1E0538 0%, rgba(30, 5, 56, 0.72) 12%, rgba(30, 5, 56, 0) 28%, rgba(30, 5, 56, 0) 90%, #1E0538 100%),
+    linear-gradient(180deg, #1E0538 0%, rgba(30, 5, 56, 0) 12%, rgba(30, 5, 56, 0) 88%, #1E0538 100%);
 }
 
 .hero-content {
@@ -735,7 +741,7 @@ body.is-subview section[data-view]:not(#top) {
 }
 
 .hero-inner {
-  max-width: 640px;
+  max-width: 720px;
 }
 
 .hero-badge {
