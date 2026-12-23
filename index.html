@@ -57,6 +57,7 @@
 
       <nav class="nav-desktop" aria-label="Primary navigation">
         <ul class="nav-links">
+          <li><a href="#top" class="nav-link is-active" aria-current="page">Home</a></li>
           <li><a href="#services" class="nav-link">Services</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#objectives" class="nav-link">Objectives</a></li>
@@ -89,6 +90,7 @@
     <!-- Mobile Navigation Drawer -->
     <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
       <div class="nav-mobile-links">
+        <a href="#top" class="nav-mobile-link is-active" aria-current="page">Home <span>→</span></a>
         <a href="#services" class="nav-mobile-link">Services <span>→</span></a>
         <a href="#about" class="nav-mobile-link">About &amp; Vision <span>→</span></a>
         <a href="#objectives" class="nav-mobile-link">Strategic Objectives <span>→</span></a>
@@ -103,7 +105,7 @@
     <!-- ===================================================================
          Hero Section
          =================================================================== -->
-    <section class="hero" id="top" aria-labelledby="hero-heading">
+    <section class="hero" id="top" data-view="top" aria-labelledby="hero-heading">
       <div class="hero-media" aria-hidden="true">
         <img src="assets/hero-africa-tech.png" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
       </div>
@@ -152,7 +154,7 @@
     <!-- ===================================================================
          Architectural Statement & Anchor Ribbon
          =================================================================== -->
-    <div class="statement-ribbon" aria-label="Quick section navigation">
+    <div class="statement-ribbon" data-view="top" aria-label="Quick section navigation">
       <div class="container statement-ribbon-inner">
         <p class="statement-brand-phrase">Innovate. Develop. Transform.</p>
         <div class="statement-anchors">
@@ -168,7 +170,7 @@
     <!-- ===================================================================
          Our Services Section (Light Canvas)
          =================================================================== -->
-    <section class="section-light section-pad" id="services" aria-labelledby="services-heading">
+    <section class="section-light section-pad" id="services" data-view="services" aria-labelledby="services-heading">
       <div class="container">
         <div class="services-header reveal">
           <div>
@@ -392,7 +394,7 @@
     <!-- ===================================================================
          Vision & Mission Section (Dark Obsidian Plum)
          =================================================================== -->
-    <section class="section-dark section-pad" id="about" aria-labelledby="vision-heading">
+    <section class="section-dark section-pad" id="about" data-view="about" aria-labelledby="vision-heading">
       <div class="container">
         <div class="vision-mission-top reveal">
           <div>
@@ -474,7 +476,7 @@
     <!-- ===================================================================
          Strategic Objectives Section (All 14 with Category Tabs)
          =================================================================== -->
-    <section class="section-light section-pad" id="objectives" aria-labelledby="objectives-heading">
+    <section class="section-light section-pad" id="objectives" data-view="objectives" aria-labelledby="objectives-heading">
       <div class="container">
         <div class="objectives-header reveal">
           <span class="eyebrow eyebrow--light">Strategic Direction</span>
@@ -634,7 +636,7 @@
     <!-- ===================================================================
          Core Values Section (Warm White — Sticky Left + 7 Hairline Rows)
          =================================================================== -->
-    <section class="section-white section-pad" id="values" aria-labelledby="values-heading">
+    <section class="section-white section-pad" id="values" data-view="values" aria-labelledby="values-heading">
       <div class="container">
         <div class="values-layout reveal">
           <div class="values-intro">
@@ -691,7 +693,7 @@
     <!-- ===================================================================
          Why Choose Mehrom Innovations? (Dark Accent Band)
          =================================================================== -->
-    <section class="section-dark-elevated section-pad" id="why-us" aria-labelledby="why-heading">
+    <section class="section-dark-elevated section-pad" id="why-us" data-view="why-us" aria-labelledby="why-heading">
       <div class="container">
         <div class="why-header reveal">
           <span class="eyebrow eyebrow--dark">The Mehrom Advantage</span>
@@ -768,7 +770,7 @@
     <!-- ===================================================================
          Closing CTA & Contact Section
          =================================================================== -->
-    <section class="section-light section-pad" id="contact" aria-labelledby="contact-heading">
+    <section class="section-light section-pad" id="contact" data-view="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="contact-heading-wrap reveal">
           <span class="eyebrow eyebrow--light">Get in Touch</span>

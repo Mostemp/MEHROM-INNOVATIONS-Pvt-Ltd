@@ -147,6 +147,74 @@
   };
 
   /* ------------------------------------------------------------------------
+     Standalone View / Tab Router & Active Indicator
+     ------------------------------------------------------------------------ */
+  const VALID_VIEWS = ['top', 'services', 'about', 'objectives', 'values', 'why-us', 'contact'];
+  const viewSections = Array.from(document.querySelectorAll('[data-view]'));
+  const navIndicatorLinks = Array.from(
+    document.querySelectorAll('.nav-desktop .nav-link, .nav-desktop .btn, .nav-mobile .nav-mobile-link, .nav-mobile .btn')
+  );
+
+  const activateView = (viewName, options = { updateHash: true, scrollTop: true }) => {
+    const targetView = VALID_VIEWS.includes(viewName) ? viewName : 'top';
+
+    viewSections.forEach((el) => {
+      const isMatch = el.getAttribute('data-view') === targetView;
+      el.hidden = !isMatch;
+      if (isMatch) {
+        el.querySelectorAll('.reveal').forEach((rev) => rev.classList.add('is-visible'));
+      }
+    });
+
+    document.body.classList.toggle('is-subview', targetView !== 'top');
+
+    navIndicatorLinks.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      const linkView = href.startsWith('#') ? href.slice(1) : '';
+      const isActive = linkView === targetView;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    if (options.updateHash) {
+      const newHash = `#${targetView}`;
+      if (window.location.hash !== newHash) {
+        history.pushState(null, '', newHash);
+      }
+    }
+
+    if (options.scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  // Route all internal hash links targeting a standalone view
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link) return;
+    const hash = link.getAttribute('href').slice(1);
+    if (VALID_VIEWS.includes(hash)) {
+      e.preventDefault();
+      activateView(hash, { updateHash: true, scrollTop: true });
+    }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const hash = window.location.hash.replace(/^#/, '');
+    activateView(hash || 'top', { updateHash: false, scrollTop: true });
+  });
+
+  const initialHash = window.location.hash.replace(/^#/, '');
+  activateView(VALID_VIEWS.includes(initialHash) ? initialHash : 'top', {
+    updateHash: false,
+    scrollTop: false
+  });
+
+  /* ------------------------------------------------------------------------
      Sticky Header Scroll State
      ------------------------------------------------------------------------ */
   const header = document.getElementById('site-header');
@@ -345,14 +413,11 @@
         if (errEl) errEl.textContent = '';
       }
       closeModal();
-      const contactSection = document.getElementById('contact');
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: 'smooth' });
-      }
+      activateView('contact', { updateHash: true, scrollTop: true });
       setTimeout(() => {
         const nameInput = document.getElementById('full-name');
         if (nameInput) nameInput.focus({ preventScroll: true });
-      }, 450);
+      }, 150);
     });
   }
 
