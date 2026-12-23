@@ -572,7 +572,7 @@ body.is-subview section[data-view]:not(#top) {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: var(--plum-950);
+  background: linear-gradient(180deg, #1E0538 0%, #120426 38%, #0B031A 100%);
   color: var(--ink-dark);
   padding-top: var(--header-height);
   overflow: hidden;
@@ -607,8 +607,8 @@ body.is-subview section[data-view]:not(#top) {
   .hero-media {
     left: 26%;
     right: 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 18%, #000 36%, #000 95%, transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.72) 18%, #000 36%, #000 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 22%, #000 48%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.45) 22%, #000 48%, #000 96%, transparent 100%);
   }
 
   .hero-media img {
@@ -678,14 +678,14 @@ body.is-subview section[data-view]:not(#top) {
   animation: africaLiving 14s ease-in-out infinite alternate;
 }
 
-/* Subtle top & bottom edge blend into #1E0538 without creating any hard vertical seam */
+/* Subtle top & bottom edge blend matching header (#1E0538) and city midnight navy (#0B031A) */
 .hero-media::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(180deg, #1E0538 0%, rgba(30, 5, 56, 0) 10%, rgba(30, 5, 56, 0) 88%, #1E0538 100%);
+    linear-gradient(180deg, #1E0538 0%, rgba(30, 5, 56, 0) 10%, rgba(11, 3, 26, 0) 88%, #0B031A 100%);
 }
 
 .hero-content {
@@ -783,7 +783,7 @@ body.is-subview section[data-view]:not(#top) {
   position: relative;
   z-index: 2;
   border-top: 1px solid var(--border-dark);
-  background-color: rgba(30, 5, 56, 0.58);
+  background-color: rgba(11, 3, 26, 0.76);
   backdrop-filter: blur(8px);
 }
 
