@@ -588,6 +588,21 @@ body.is-subview section[data-view]:not(#top) {
   pointer-events: none;
 }
 
+.hero-media img,
+.hero-star-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 75% 50%;
+}
+
+.hero-media img {
+  object-fit: cover;
+  object-position: 68% center;
+  opacity: 1;
+}
+
 @media (min-width: 960px) {
   .hero-media {
     left: 26%;
@@ -600,17 +615,6 @@ body.is-subview section[data-view]:not(#top) {
     object-fit: contain;
     object-position: right center;
   }
-}
-
-.hero-media img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% center;
-  opacity: 1;
-  transform-origin: 68% 45%;
 }
 
 .hero-img-base {
@@ -640,15 +644,12 @@ body.is-subview section[data-view]:not(#top) {
 @keyframes africaLiving {
   0% {
     transform: scale(1) translate3d(0, 0, 0);
-    filter: contrast(1.15) saturate(1.38) brightness(1.12);
   }
   50% {
     transform: scale(1.022) translate3d(-0.4%, -0.35%, 0);
-    filter: contrast(1.2) saturate(1.52) brightness(1.2);
   }
   100% {
     transform: scale(1.038) translate3d(0.35%, 0.25%, 0);
-    filter: contrast(1.22) saturate(1.56) brightness(1.24);
   }
 }
 
@@ -671,13 +672,10 @@ body.is-subview section[data-view]:not(#top) {
 }
 
 .hero-star-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 3;
   pointer-events: none;
   mix-blend-mode: screen;
+  animation: africaLiving 14s ease-in-out infinite alternate;
 }
 
 /* Subtle top & bottom edge blend into #1E0538 without creating any hard vertical seam */

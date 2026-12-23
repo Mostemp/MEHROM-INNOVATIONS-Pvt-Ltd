@@ -608,14 +608,14 @@
         const sy = layout.offsetY + s.ny * layout.drawnH;
         const arm = s.baseSize * (0.5 + 0.75 * intensity);
 
-        // Tight pinpoint star core
-        ctx.fillStyle = `rgba(255, 250, 220, ${0.9 * intensity})`;
+        // Tight pinpoint gold star core
+        ctx.fillStyle = `rgba(242, 210, 114, ${0.95 * intensity})`;
         ctx.beginPath();
         ctx.arc(sx, sy, 1.6 + 1.2 * intensity, 0, Math.PI * 2);
         ctx.fill();
 
-        // Crisp 4-point star rays
-        ctx.strokeStyle = `rgba(255, 244, 192, ${0.82 * intensity})`;
+        // Crisp 4-point metallic gold star rays
+        ctx.strokeStyle = `rgba(212, 167, 56, ${0.9 * intensity})`;
         ctx.lineWidth = 1.15;
         ctx.beginPath();
         ctx.moveTo(sx - arm, sy);
