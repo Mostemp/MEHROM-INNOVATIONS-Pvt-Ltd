@@ -110,32 +110,52 @@
         <img src="assets/hero-africa-tech.png" alt="" width="1600" height="900" decoding="async" fetchpriority="high" />
       </div>
 
-      <!-- Flyer-inspired Top Gold & Royal Purple Curve Swoosh -->
+      <!-- Flyer-inspired Top Gold, White & Royal Purple Tapered Swoosh -->
       <svg class="hero-curve hero-curve--top" viewBox="0 0 1440 130" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="flyerGoldCurveTop" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#B5861E" stop-opacity="0.95" />
-            <stop offset="28%" stop-color="#F8E49A" stop-opacity="1" />
-            <stop offset="62%" stop-color="#D4A738" stop-opacity="0.92" />
-            <stop offset="100%" stop-color="#F6DC83" stop-opacity="0.45" />
+            <stop offset="35%" stop-color="#FFF2B2" stop-opacity="1" />
+            <stop offset="75%" stop-color="#D4A738" stop-opacity="0.95" />
+            <stop offset="100%" stop-color="#F6DC83" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="flyerWhiteLineTop" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+            <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.85" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <path d="M0,0 L1440,0 L1440,28 C1140,76 860,72 540,42 C290,18 120,26 0,68 Z" fill="#2B074F" fill-opacity="0.72" />
-        <path d="M0,18 C220,74 490,78 820,44 C1090,16 1280,22 1440,54 L1440,40 C1270,8 1070,4 800,32 C480,64 210,58 0,2 Z" fill="url(#flyerGoldCurveTop)" />
+        <!-- Tapered royal-purple wave (stops before right edge / Africa) -->
+        <path d="M0,0 L1060,0 C820,42 540,66 260,52 C140,46 60,54 0,74 Z" fill="#2B074F" fill-opacity="0.82" />
+        <!-- Tapered metallic gold ribbon -->
+        <path d="M0,20 C210,68 510,72 860,26 C950,14 1015,6 1070,4 C1000,12 910,26 815,38 C490,78 205,72 0,38 Z" fill="url(#flyerGoldCurveTop)" />
+        <!-- Crisp white lining accent -->
+        <path d="M0,14 C215,62 515,66 865,20 C950,9 1010,3 1055,2" fill="none" stroke="url(#flyerWhiteLineTop)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M0,41 C205,75 490,81 810,41" fill="none" stroke="url(#flyerWhiteLineTop)" stroke-width="1.4" stroke-opacity="0.7" stroke-linecap="round" />
       </svg>
 
-      <!-- Flyer-inspired Bottom Gold & Royal Purple Curve Swoosh -->
+      <!-- Flyer-inspired Bottom Gold, White & Royal Purple Tapered Swoosh -->
       <svg class="hero-curve hero-curve--bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="flyerGoldCurveBottom" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#F8E49A" stop-opacity="1" />
-            <stop offset="35%" stop-color="#D4A738" stop-opacity="0.95" />
-            <stop offset="72%" stop-color="#F2D272" stop-opacity="0.75" />
-            <stop offset="100%" stop-color="#B5861E" stop-opacity="0.9" />
+            <stop offset="0%" stop-color="#FFF2B2" stop-opacity="1" />
+            <stop offset="45%" stop-color="#D4A738" stop-opacity="0.95" />
+            <stop offset="85%" stop-color="#F2D272" stop-opacity="0.8" />
+            <stop offset="100%" stop-color="#B5861E" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="flyerWhiteLineBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
           </linearGradient>
         </defs>
-        <path d="M0,34 C310,92 670,98 1040,58 C1230,38 1350,36 1440,48 L1440,120 L0,120 Z" fill="#1E0538" fill-opacity="0.76" />
-        <path d="M0,16 C280,78 650,92 1030,52 C1220,32 1350,30 1440,44 L1440,56 C1345,42 1215,44 1025,66 C645,108 275,96 0,38 Z" fill="url(#flyerGoldCurveBottom)" />
+        <!-- Tapered royal-purple base -->
+        <path d="M0,38 C280,92 610,98 980,78 C860,104 620,120 0,120 Z" fill="#1E0538" fill-opacity="0.82" />
+        <!-- Tapered metallic gold ribbon (stops before right edge) -->
+        <path d="M0,16 C260,76 590,94 990,74 C860,92 560,104 260,84 C140,76 60,58 0,42 Z" fill="url(#flyerGoldCurveBottom)" />
+        <!-- Crisp white lining accent -->
+        <path d="M0,13 C262,73 592,91 985,72" fill="none" stroke="url(#flyerWhiteLineBottom)" stroke-width="2.2" stroke-linecap="round" />
+        <path d="M0,45 C140,79 440,98 760,88" fill="none" stroke="url(#flyerWhiteLineBottom)" stroke-width="1.4" stroke-opacity="0.72" stroke-linecap="round" />
       </svg>
 
       <div class="hero-content">
