@@ -580,7 +580,10 @@ body.is-subview section[data-view]:not(#top) {
 
 .hero-media {
   position: absolute;
-  inset: 0;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 0;
   pointer-events: none;
 }
